@@ -1,0 +1,22 @@
+---
+import { aPropos } from '../data/site';
+
+const photo = 'size-[120px] flex-none rounded-m bg-surface-1 md:size-40';
+---
+
+<div class="flex flex-col items-start gap-6 md:flex-row md:gap-8">
+  {
+    aPropos.portrait ? (
+      <img class:list={[photo, 'object-cover']} src={aPropos.portrait} alt="Portrait de Clément Thénard" width="160" height="160" />
+    ) : (
+      <div class:list={[photo, 'mono-label grid place-items-center text-center']} aria-hidden="true">
+        Portrait
+        <br />à remplacer
+      </div>
+    )
+  }
+  <div class="flex flex-col gap-6">
+    <p class="lead text-texte">{aPropos.bio}</p>
+    <p class="mono-label">Outils : {aPropos.outils.join(' · ')}</p>
+  </div>
+</div>

@@ -1,0 +1,26 @@
+---
+/**
+ * Bouton de la maquette (composant « Button »), rendu comme un lien.
+ * Primaire : fond blanc. Secondaire : contour gris.
+ */
+interface Props {
+  href: string;
+  variante?: 'primaire' | 'secondaire';
+  externe?: boolean;
+  fleche?: boolean;
+}
+
+const { href, variante = 'primaire', externe = false, fleche = true } = Astro.props;
+---
+
+<a
+  href={href}
+  class:list={[
+    'group inline-flex items-center justify-center gap-2 rounded-m px-[22px] py-3.5 text-[15px] leading-none font-medium tracking-[-0.005em] whitespace-nowrap no-underline transition-colors',
+    variante === 'primaire' ? 'min-h-[43px] bg-white text-black hover:bg-texte' : 'min-h-[45px] border border-texte-3 text-white hover:bg-surface-2',
+  ]}
+  {...externe ? { target: '_blank', rel: 'noopener' } : {}}
+>
+  <span><slot /></span>
+  {fleche && <span class="transition-transform group-hover:translate-x-0.5" aria-hidden="true">→</span>}
+</a>

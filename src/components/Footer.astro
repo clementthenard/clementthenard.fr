@@ -1,0 +1,14 @@
+---
+import { site } from '../data/site';
+const annee = new Date().getFullYear();
+const lien =
+  'inline-flex min-h-[45px] items-center rounded-s px-2 py-3 text-sm leading-normal whitespace-nowrap text-texte-3 transition-colors hover:text-white';
+---
+
+<footer class="conteneur flex flex-col items-start gap-3 pt-16 pb-10 md:flex-row md:items-center md:gap-6 md:pt-24">
+  <p class="mono-label flex-1 normal-case">© {annee} {site.nom} · Freelance</p>
+  <div class="-ml-2 flex gap-2 md:ml-0">
+    <a class={lien} href={site.linkedin} target="_blank" rel="noopener">LinkedIn</a>
+    <a class={lien} href="/mentions-legales/">Mentions légales</a>
+  </div>
+</footer>

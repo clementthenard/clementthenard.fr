@@ -1,0 +1,50 @@
+---
+import Logo from './Logo.astro';
+import Bouton from './Bouton.astro';
+import { disponibilite } from '../data/site';
+
+interface Props {
+  liens: { href: string; label: string }[];
+  accueil?: boolean;
+}
+
+const { liens, accueil = true } = Astro.props;
+const prefixe = accueil ? '' : '/';
+---
+
+<header class="sticky top-0 z-50 bg-black/80 backdrop-blur-md">
+  <div class="conteneur flex min-h-[72px] items-center gap-3 py-3.5 md:min-h-[92px] md:gap-6 md:py-6">
+    <div class="mr-auto flex min-w-0 items-center gap-3 md:gap-4">
+      <a class="block rounded-lg" href="/" aria-label="Clément Thénard, accueil">
+        <Logo />
+      </a>
+      <a
+        class="mono-label inline-flex min-h-[41px] items-center gap-2 rounded-s whitespace-nowrap no-underline transition-colors hover:text-white"
+        href={`${prefixe}#disponibilites`}
+      >
+        <span class="size-1.5 animate-pouls rounded-full bg-vert" aria-hidden="true"></span>
+        <span class="hidden md:inline">{disponibilite.statut}</span>
+        <span class="md:hidden" aria-hidden="true">{disponibilite.statutCourt}</span>
+      </a>
+    </div>
+
+    <nav class="hidden md:block" aria-label="Sections">
+      <ul class="flex lg:gap-2">
+        {
+          liens.map((l) => (
+            <li>
+              <a
+                class="inline-flex min-h-[45px] items-center rounded-s px-2 py-3 text-sm leading-normal text-texte-3 no-underline transition-colors hover:text-white focus-visible:text-white"
+                href={`${prefixe}${l.href}`}
+              >
+                {l.label}
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+    </nav>
+
+    <Bouton href={`${prefixe}#contact`} fleche={false}>Contact</Bouton>
+  </div>
+</header>

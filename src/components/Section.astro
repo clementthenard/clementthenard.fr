@@ -1,0 +1,32 @@
+---
+/**
+ * Section numérotée : libellé « 01 — SERVICES » à gauche, contenu à droite.
+ * pleineLargeur : le contenu passe sous le libellé (section Projets).
+ * En mobile, le libellé est toujours au-dessus du contenu.
+ */
+interface Props {
+  id: string;
+  numero: number;
+  titre: string;
+  pleineLargeur?: boolean;
+}
+
+const { id, numero, titre, pleineLargeur = false } = Astro.props;
+const num = String(numero).padStart(2, '0');
+---
+
+<section
+  id={id}
+  aria-labelledby={`${id}-titre`}
+  class:list={[
+    'grid grid-cols-1 gap-y-6 border-t border-surface-2 py-10 md:py-12',
+    pleineLargeur ? 'md:gap-y-8' : 'md:grid-cols-[200px_minmax(0,1fr)] lg:grid-cols-[360px_minmax(0,1fr)]',
+  ]}
+>
+  <h2 id={`${id}-titre`} class="mono-label">
+    <span class="text-white">{num}</span> — {titre}
+  </h2>
+  <div class="min-w-0">
+    <slot />
+  </div>
+</section>

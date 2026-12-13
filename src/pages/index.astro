@@ -1,0 +1,99 @@
+---
+import { getCollection } from 'astro:content';
+import { getImage } from 'astro:assets';
+import Base from '../layouts/Base.astro';
+import Header from '../components/Header.astro';
+import Hero from '../components/Hero.astro';
+import DesignCode from '../components/DesignCode.astro';
+import Section from '../components/Section.astro';
+import Services from '../components/Services.astro';
+import Disponibilites from '../components/Disponibilites.astro';
+import APropos from '../components/APropos.astro';
+import Contact from '../components/Contact.astro';
+import Footer from '../components/Footer.astro';
+import Projets from '../components/Projets.vue';
+import type { Projet, Image } from '../components/Projets.vue';
+
+// Projets : la section n'apparaît que s'il en existe au moins un.
+const entrees = (await getCollection('projets')).sort(
+  (a, b) => a.data.ordre - b.data.ordre || b.data.annee - a.data.annee,
+);
+
+async function versImage(src: ImageMetadata, alt: string, largeur: number): Promise<Image> {
+  const img = await getImage({ src, width: largeur, format: 'webp' });
+  return {
+    src: img.src,
+    width: Number(img.attributes.width),
+    height: Number(img.attributes.height),
+    alt,
+  };
+}
+
+const projets: Projet[] = await Promise.all(
+  entrees.map(async ({ id, data }) => ({
+    slug: id,
+    titre: data.titre,
+    type: data.type,
+    annee: data.annee,
+    resultat: data.resultat,
+    vignette: data.vignette ? await versImage(data.vignette, data.vignetteAlt, 480) : null,
+    recap: data.recap,
+    chiffre: data.chiffre,
+    chiffreLegende: data.chiffreLegende,
+    client: data.client,
+    role: data.role,
+    duree: data.duree,
+    livrables: data.livrables,
+    screens: await Promise.all(data.screens.map((s) => versImage(s.src, s.alt, 2048))),
+  })),
+);
+
+const avecProjets = projets.length > 0;
+
+// Sections dans l'ordre de la maquette ; la numérotation suit les sections affichées.
+const sections = [
+  { id: 'services', titre: 'Services' },
+  ...(avecProjets ? [{ id: 'projets', titre: 'Projets' }] : []),
+  { id: 'disponibilites', titre: 'Disponibilités' },
+  { id: 'a-propos', titre: 'À propos' },
+  { id: 'contact', titre: 'Contact' },
+];
+const numero = (id: string) => sections.findIndex((s) => s.id === id) + 1;
+
+const liens = sections
+  .filter((s) => s.id !== 'contact')
+  .map((s) => ({ href: `#${s.id}`, label: s.titre }));
+---
+
+<Base>
+  <Header liens={liens} />
+  <main id="contenu" class="conteneur">
+    <Hero avecProjets={avecProjets} />
+    <DesignCode />
+
+    <Section id="services" numero={numero('services')} titre="Services">
+      <Services />
+    </Section>
+
+    {
+      avecProjets && (
+        <Section id="projets" numero={numero('projets')} titre="Projets" pleineLargeur>
+          <Projets client:visible projets={projets} />
+        </Section>
+      )
+    }
+
+    <Section id="disponibilites" numero={numero('disponibilites')} titre="Disponibilités">
+      <Disponibilites />
+    </Section>
+
+    <Section id="a-propos" numero={numero('a-propos')} titre="À propos">
+      <APropos />
+    </Section>
+
+    <Section id="contact" numero={numero('contact')} titre="Contact">
+      <Contact />
+    </Section>
+  </main>
+  <Footer />
+</Base>

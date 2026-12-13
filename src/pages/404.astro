@@ -1,0 +1,12 @@
+---
+import Base from '../layouts/Base.astro';
+import Bouton from '../components/Bouton.astro';
+---
+
+<Base titre="Page introuvable" indexer={false}>
+  <main id="contenu" class="conteneur flex min-h-dvh flex-col items-start justify-center gap-6">
+    <p class="mono-label">Erreur 404</p>
+    <h1 class="text-[32px] leading-[1.2] tracking-[-0.03em] text-white md:text-5xl">Cette page n’existe pas.</h1>
+    <Bouton href="/">Revenir à l’accueil</Bouton>
+  </main>
+</Base>

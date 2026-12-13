@@ -1,0 +1,23 @@
+---
+import Bouton from './Bouton.astro';
+
+interface Props {
+  avecProjets: boolean;
+}
+const { avecProjets } = Astro.props;
+---
+
+<section class="flex flex-col items-start gap-6 py-14 md:gap-8 md:pt-24 md:pb-20 lg:pt-32 lg:pb-24" aria-labelledby="hero-titre">
+  <h1
+    id="hero-titre"
+    class="max-w-[960px] text-[30px] leading-[1.22] font-normal tracking-[-0.03em] text-pretty text-texte-3 md:text-[40px] md:leading-[1.2] lg:text-5xl lg:leading-[1.2] [&_strong]:font-normal [&_strong]:text-white"
+  >
+    Je suis <strong>Clément.</strong> Je dessine des <strong>interfaces pensées pour être développées.</strong>{' '}
+    Designer <span class="whitespace-nowrap">UX/UI</span> et développeur, au Havre et à distance.
+  </h1>
+  <span class="h-[5px] w-5 animate-clignote bg-white md:h-1.5 md:w-[26px]" aria-hidden="true"></span>
+  <div class="flex flex-wrap gap-3">
+    <Bouton href="#contact">Me contacter</Bouton>
+    {avecProjets && <Bouton href="#projets" variante="secondaire">Voir les projets</Bouton>}
+  </div>
+</section>

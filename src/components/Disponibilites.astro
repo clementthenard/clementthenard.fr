@@ -1,0 +1,26 @@
+---
+import { disponibilite } from '../data/site';
+
+const etats = {
+  complet: { libelle: 'Complet', barre: 'bg-barre', texte: 'text-texte-3' },
+  limite: { libelle: 'Limité', barre: 'bg-[linear-gradient(90deg,#fff_0_50%,#2a2a2a_50%_100%)]', texte: 'text-texte' },
+  disponible: { libelle: 'Disponible', barre: 'bg-white', texte: 'text-white' },
+} as const;
+---
+
+<p class="lead text-texte-2">
+  {disponibilite.phraseMission}{' '}
+  <strong class="font-normal text-white">{disponibilite.phraseDispo}</strong>
+</p>
+
+<ol class="mt-7 grid grid-cols-3 gap-x-3 gap-y-6 md:grid-cols-6" aria-label="Disponibilités des prochains mois">
+  {
+    disponibilite.mois.map((m) => (
+      <li class="flex flex-col gap-2.5">
+        <span class="mono-label">{m.label}</span>
+        <span class:list={['h-1.5 rounded-[3px]', etats[m.etat].barre]} aria-hidden="true" />
+        <span class:list={['mono-label', etats[m.etat].texte]}>{etats[m.etat].libelle}</span>
+      </li>
+    ))
+  }
+</ol>

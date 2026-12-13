@@ -1,0 +1,49 @@
+---
+import Base from '../layouts/Base.astro';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import { site, mailto } from '../data/site';
+
+const liens = [
+  { href: '#services', label: 'Services' },
+  { href: '#disponibilites', label: 'Disponibilités' },
+  { href: '#a-propos', label: 'À propos' },
+];
+---
+
+<Base titre="Mentions légales" indexer={false}>
+  <Header liens={liens} accueil={false} />
+  <main
+    id="contenu"
+    class="conteneur max-w-[808px] pt-14 md:pt-24 [&_a]:text-white [&_a]:underline [&_a]:underline-offset-[3px] [&_h2]:mt-10 [&_h2]:mb-3 [&_p+p]:mt-3"
+  >
+    <h1 class="mb-12 text-[32px] leading-[1.2] tracking-[-0.03em] text-white md:text-5xl">Mentions légales</h1>
+
+    <h2 class="mono-label">Éditeur</h2>
+    <p>
+      {site.nom}<br />
+      Email : <a href={mailto}>{site.email}</a>
+    </p>
+    <p>Directeur de la publication : {site.nom}.</p>
+
+    <h2 class="mono-label">Hébergement</h2>
+    <p>
+      Le site est servi via Cloudflare, Inc., 101 Townsend St, San Francisco, CA 94107, États-Unis
+      (<a href="https://www.cloudflare.com">cloudflare.com</a>).
+    </p>
+
+    <h2 class="mono-label">Données personnelles</h2>
+    <p>
+      Ce site n’utilise aucun outil de mesure d’audience ni cookie publicitaire. Cloudflare peut déposer un cookie
+      technique de sécurité, nécessaire pour protéger le site. Les messages envoyés par email servent uniquement à
+      vous répondre.
+    </p>
+
+    <h2 class="mono-label">Propriété intellectuelle</h2>
+    <p>
+      Les textes, maquettes et visuels présentés sur ce site appartiennent à {site.nom} ou à ses clients, et ne
+      peuvent être réutilisés sans autorisation.
+    </p>
+  </main>
+  <Footer />
+</Base>

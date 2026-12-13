@@ -1,69 +1,29 @@
 # clementthenard.fr
 
-## Build Setup
+Portfolio de Clément Thénard, designer UX/UI et développeur. Site statique [Astro](https://astro.build) stylé avec [Tailwind CSS](https://tailwindcss.com) v4, et un composant Vue pour la liste des projets et leur modale. Les couleurs, polices et rayons de la maquette sont définis dans `src/styles/global.css` (`@theme`). Maquette de référence : Figma « PLAQUETTE », page « Site », frame « Accueil v7 — Desktop ».
+
+## Développer
 
 ```bash
-# install dependencies
-$ npm install
-
-# serve with hot reload at localhost:3000
-$ npm run dev
-
-# build for production and launch server
-$ npm run build
-$ npm run start
-
-# generate static project
-$ npm run generate
+npm install
+npm run dev      # http://localhost:4321
+npm run build    # génère dist/
 ```
 
-For detailed explanation on how things work, check out the [documentation](https://nuxtjs.org).
+## Modifier les contenus
 
-## Special Directories
+| Quoi | Où |
+|---|---|
+| Email, lien de prise de RDV, description | `src/data/site.ts` → `site` |
+| Statut et calendrier de disponibilités | `src/data/site.ts` → `disponibilite` |
+| Services et tarifs | `src/data/site.ts` → `services` |
+| Portrait, bio, outils | `src/data/site.ts` → `aPropos` (portrait dans `public/`) |
+| Projets | un fichier `.md` par projet dans `src/content/projets/` |
 
-You can create the following extra directories, some of which have special behaviors. Only `pages` is required; you can delete them if you don't want to use their functionality.
+**Projets.** La section « Projets », son lien dans la navigation et le bouton « Voir les projets » n'apparaissent que s'il existe au moins un projet. Pour en ajouter un, copier `src/content/projets/_exemple.md` sans le `_`, remplir les champs et déposer les images à côté. Les images sont optimisées (WebP) au build. Un projet s'ouvre dans une modale, avec une URL partageable (`/#projet-nom-du-fichier`).
 
-### `assets`
+**Bouton « Réserver un appel ».** Masqué tant que `site.lienRdv` est vide.
 
-The assets directory contains your uncompiled assets such as Stylus or Sass files, images, or fonts.
+## Déploiement (Dokploy)
 
-More information about the usage of this directory in [the documentation](https://nuxtjs.org/docs/2.x/directory-structure/assets).
-
-### `components`
-
-The components directory contains your Vue.js components. Components make up the different parts of your page and can be reused and imported into your pages, layouts and even other components.
-
-More information about the usage of this directory in [the documentation](https://nuxtjs.org/docs/2.x/directory-structure/components).
-
-### `layouts`
-
-Layouts are a great help when you want to change the look and feel of your Nuxt app, whether you want to include a sidebar or have distinct layouts for mobile and desktop.
-
-More information about the usage of this directory in [the documentation](https://nuxtjs.org/docs/2.x/directory-structure/layouts).
-
-
-### `pages`
-
-This directory contains your application views and routes. Nuxt will read all the `*.vue` files inside this directory and setup Vue Router automatically.
-
-More information about the usage of this directory in [the documentation](https://nuxtjs.org/docs/2.x/get-started/routing).
-
-### `plugins`
-
-The plugins directory contains JavaScript plugins that you want to run before instantiating the root Vue.js Application. This is the place to add Vue plugins and to inject functions or constants. Every time you need to use `Vue.use()`, you should create a file in `plugins/` and add its path to plugins in `nuxt.config.js`.
-
-More information about the usage of this directory in [the documentation](https://nuxtjs.org/docs/2.x/directory-structure/plugins).
-
-### `static`
-
-This directory contains your static files. Each file inside this directory is mapped to `/`.
-
-Example: `/static/robots.txt` is mapped as `/robots.txt`.
-
-More information about the usage of this directory in [the documentation](https://nuxtjs.org/docs/2.x/directory-structure/static).
-
-### `store`
-
-This directory contains your Vuex store files. Creating a file in this directory automatically activates Vuex.
-
-More information about the usage of this directory in [the documentation](https://nuxtjs.org/docs/2.x/directory-structure/store).
+Le `Dockerfile` construit le site puis le sert avec nginx sur le port 80. Dans Dokploy : application de type Dockerfile pointant sur ce dépôt, port 80, domaine `clementthenard.fr` avec HTTPS.
