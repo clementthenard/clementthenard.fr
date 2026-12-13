@@ -38,12 +38,11 @@ export const services = [
   { nom: 'Maquettes web et app', valeur: 'sur devis' },
   { nom: 'Audit d’ergonomie', valeur: 'dès 1,5 j' },
   { nom: 'Design system', valeur: 'dès 2 j' },
-  { nom: 'Tarif journalier', valeur: '500 € HT' },
 ];
 
 export const aPropos = {
   /** Chemin d'une image dans public/ (ex. '/portrait.jpg'). Vide = emplacement provisoire. */
-  portrait: '',
+  portrait: '/portrait.jpg',
   bio: 'Designer UX/UI freelance depuis 4 ans, je travaille au plus près des développeurs : je dessine les écrans, je documente les composants et je peux les intégrer moi-même. Basé au Havre, en mission partout à distance. (à remplacer)',
   outils: ['Figma', 'Laravel', 'WordPress', 'HTML / CSS'],
 };
