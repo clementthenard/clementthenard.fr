@@ -10,6 +10,7 @@ export const site = {
   emailSujet: 'Prise de contact depuis clementthenard.fr',
   /** Lien de prise de rendez-vous (Cal.com, Calendly…). Vide = bouton masqué. */
   lienRdv: '',
+  linkedin: 'https://www.linkedin.com/in/cl%C3%A9ment-thenard/',
   description:
     'Clément Thénard, designer UX/UI et développeur au Havre et à distance. Je dessine des interfaces pensées pour être développées.',
 };
