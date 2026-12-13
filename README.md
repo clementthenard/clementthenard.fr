@@ -1,6 +1,6 @@
 # clementthenard.fr
 
-Portfolio de Clément Thénard, designer UX/UI et développeur. Site statique [Astro](https://astro.build) avec un composant Vue pour la liste des projets et leur modale. Maquette de référence : Figma « PLAQUETTE », page « Site », frame « Accueil v7 — Desktop ».
+Portfolio de Clément Thénard, designer UX/UI et développeur. Site statique [Astro](https://astro.build) stylé avec [Tailwind CSS](https://tailwindcss.com) v4, et un composant Vue pour la liste des projets et leur modale. Les couleurs, polices et rayons de la maquette sont définis dans `src/styles/global.css` (`@theme`). Maquette de référence : Figma « PLAQUETTE », page « Site », frame « Accueil v7 — Desktop ».
 
 ## Développer
 

@@ -12,25 +12,31 @@ const { liens, accueil = true } = Astro.props;
 const prefixe = accueil ? '' : '/';
 ---
 
-<header class="entete">
-  <div class="conteneur entete__barre">
-    <div class="entete__identite">
-      <a class="entete__logo" href="/" aria-label="Clément Thénard, accueil">
+<header class="sticky top-0 z-50 bg-black/80 backdrop-blur-md">
+  <div class="conteneur flex min-h-[72px] items-center gap-3 py-3.5 md:min-h-[92px] md:gap-6 md:py-6">
+    <div class="mr-auto flex min-w-0 items-center gap-3 md:gap-4">
+      <a class="block rounded-lg" href="/" aria-label="Clément Thénard, accueil">
         <Logo />
       </a>
-      <a class="entete__statut mono-label" href={`${prefixe}#disponibilites`}>
-        <span class="pastille" aria-hidden="true"></span>
-        <span class="statut-long">{disponibilite.statut}</span>
-        <span class="statut-court" aria-hidden="true">{disponibilite.statutCourt}</span>
+      <a
+        class="mono-label inline-flex min-h-[41px] items-center gap-2 rounded-s whitespace-nowrap no-underline transition-colors hover:text-white"
+        href={`${prefixe}#disponibilites`}
+      >
+        <span class="size-1.5 animate-pouls rounded-full bg-vert" aria-hidden="true"></span>
+        <span class="hidden md:inline">{disponibilite.statut}</span>
+        <span class="md:hidden" aria-hidden="true">{disponibilite.statutCourt}</span>
       </a>
     </div>
 
-    <nav class="entete__nav" aria-label="Sections">
-      <ul>
+    <nav class="hidden md:block" aria-label="Sections">
+      <ul class="flex lg:gap-2">
         {
           liens.map((l) => (
             <li>
-              <a class="lien-nav" href={`${prefixe}${l.href}`}>
+              <a
+                class="inline-flex min-h-[45px] items-center rounded-s px-2 py-3 text-sm leading-normal text-texte-3 no-underline transition-colors hover:text-white focus-visible:text-white"
+                href={`${prefixe}${l.href}`}
+              >
                 {l.label}
               </a>
             </li>
@@ -39,138 +45,6 @@ const prefixe = accueil ? '' : '/';
       </ul>
     </nav>
 
-    <Bouton href={`${prefixe}#contact`}>Contact</Bouton>
+    <Bouton href={`${prefixe}#contact`} fleche={false}>Contact</Bouton>
   </div>
 </header>
-
-<style>
-  .entete {
-    position: sticky;
-    top: 0;
-    z-index: 50;
-    background: rgb(0 0 0 / 0.82);
-    backdrop-filter: blur(12px);
-    -webkit-backdrop-filter: blur(12px);
-  }
-
-  .entete__barre {
-    display: flex;
-    align-items: center;
-    gap: 24px;
-    min-height: 92px;
-    padding-block: 24px;
-  }
-
-  .entete__identite {
-    display: flex;
-    align-items: center;
-    gap: 16px;
-    margin-right: auto;
-    min-width: 0;
-  }
-
-  .entete__logo {
-    display: block;
-    border-radius: 8px;
-  }
-
-  .entete__statut {
-    display: inline-flex;
-    align-items: center;
-    gap: 8px;
-    min-height: 41px;
-    text-decoration: none;
-    white-space: nowrap;
-    border-radius: var(--r-s);
-    transition: color 0.15s ease;
-  }
-
-  .entete__statut:hover {
-    color: var(--blanc);
-  }
-
-  .pastille {
-    width: 6px;
-    height: 6px;
-    border-radius: 50%;
-    background: var(--vert);
-    box-shadow: 0 0 0 0 rgb(51 204 115 / 0.5);
-    animation: pouls 2.4s ease-out infinite;
-  }
-
-  @keyframes pouls {
-    0% {
-      box-shadow: 0 0 0 0 rgb(51 204 115 / 0.5);
-    }
-    70%,
-    100% {
-      box-shadow: 0 0 0 6px rgb(51 204 115 / 0);
-    }
-  }
-
-  .statut-court {
-    display: none;
-  }
-
-  .entete__nav ul {
-    display: flex;
-    gap: 8px;
-  }
-
-  .lien-nav {
-    display: inline-flex;
-    align-items: center;
-    min-height: 45px;
-    padding: 12px 8px;
-    border-radius: var(--r-s);
-    color: var(--texte-3);
-    font-size: 14px;
-    line-height: 1.5;
-    text-decoration: none;
-    transition: color 0.15s ease;
-  }
-
-  .lien-nav:hover,
-  .lien-nav:focus-visible {
-    color: var(--blanc);
-  }
-
-  /* Le bouton Contact de l'en-tête n'a pas de flèche visible */
-  .entete :global(.bouton .bouton__fleche) {
-    display: none;
-  }
-
-  @media (max-width: 1023px) {
-    .entete__nav ul {
-      gap: 0;
-    }
-  }
-
-  @media (max-width: 767px) {
-    .entete__barre {
-      min-height: 72px;
-      padding-block: 14px;
-      gap: 12px;
-    }
-
-    .entete__identite {
-      gap: 12px;
-    }
-
-    .entete__logo :global(.logo) {
-      --t: 32px !important;
-    }
-
-    .statut-long {
-      display: none;
-    }
-
-    .statut-court {
-      display: inline;
-    }
-
-    .entete__nav {
-      display: none;
-    }
-  }
-</style>

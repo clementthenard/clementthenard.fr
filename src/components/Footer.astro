@@ -3,54 +3,12 @@ import { site } from '../data/site';
 const annee = new Date().getFullYear();
 ---
 
-<footer class="conteneur pied">
-  <p class="mono-label pied__mentions">
+<footer class="conteneur flex flex-col items-start gap-3 pt-16 pb-10 md:flex-row md:items-center md:gap-6 md:pt-24">
+  <p class="mono-label flex-1 normal-case">
     © {annee} {site.nom} · Micro-entreprise — TVA non applicable, art. 293 B du CGI
   </p>
-  <a class="pied__lien" href="/mentions-legales/">Mentions légales</a>
+  <a
+    class="-ml-2 inline-flex min-h-[45px] items-center rounded-s px-2 py-3 text-sm leading-normal whitespace-nowrap text-texte-3 transition-colors hover:text-white md:ml-0"
+    href="/mentions-legales/">Mentions légales</a
+  >
 </footer>
-
-<style>
-  .pied {
-    display: flex;
-    align-items: center;
-    gap: 24px;
-    padding-top: 96px;
-    padding-bottom: 40px;
-  }
-
-  .pied__mentions {
-    flex: 1;
-    text-transform: none;
-  }
-
-  .pied__lien {
-    display: inline-flex;
-    align-items: center;
-    min-height: 45px;
-    padding: 12px 8px;
-    border-radius: var(--r-s);
-    color: var(--texte-3);
-    font-size: 14px;
-    line-height: 1.5;
-    text-decoration: none;
-    white-space: nowrap;
-  }
-
-  .pied__lien:hover {
-    color: var(--blanc);
-  }
-
-  @media (max-width: 767px) {
-    .pied {
-      flex-direction: column;
-      align-items: flex-start;
-      gap: 12px;
-      padding-top: 64px;
-    }
-
-    .pied__lien {
-      margin-left: -8px;
-    }
-  }
-</style>

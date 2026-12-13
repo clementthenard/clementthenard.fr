@@ -4,33 +4,9 @@ import Bouton from '../components/Bouton.astro';
 ---
 
 <Base titre="Page introuvable" indexer={false}>
-  <main id="contenu" class="conteneur introuvable">
+  <main id="contenu" class="conteneur flex min-h-dvh flex-col items-start justify-center gap-6">
     <p class="mono-label">Erreur 404</p>
-    <h1>Cette page n’existe pas.</h1>
+    <h1 class="text-[32px] leading-[1.2] tracking-[-0.03em] text-white md:text-5xl">Cette page n’existe pas.</h1>
     <Bouton href="/">Revenir à l’accueil</Bouton>
   </main>
 </Base>
-
-<style>
-  .introuvable {
-    display: flex;
-    flex-direction: column;
-    align-items: flex-start;
-    justify-content: center;
-    gap: 24px;
-    min-height: 100dvh;
-  }
-
-  h1 {
-    color: var(--blanc);
-    font-size: 48px;
-    line-height: 1.2;
-    letter-spacing: -0.03em;
-  }
-
-  @media (max-width: 767px) {
-    h1 {
-      font-size: 32px;
-    }
-  }
-</style>

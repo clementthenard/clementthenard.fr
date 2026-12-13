@@ -2,55 +2,14 @@
 import { services } from '../data/site';
 ---
 
-<ul class="services">
+<ul>
   {
     services.map((s) => (
-      <li class="service">
-        <span class="service__nom">{s.nom}</span>
-        <span class="service__pointilles" aria-hidden="true" />
-        <span class="service__valeur">{s.valeur}</span>
+      <li class="flex items-baseline gap-3 py-2.5">
+        <span class="text-lg leading-[1.45] tracking-[-0.012em] text-texte md:text-[22px]">{s.nom}</span>
+        <span class="min-w-6 flex-1 -translate-y-[5px] border-b border-dotted border-deco" aria-hidden="true" />
+        <span class="font-mono text-sm leading-[1.4] whitespace-nowrap text-texte-3 md:text-[15px]">{s.valeur}</span>
       </li>
     ))
   }
 </ul>
-
-<style>
-  .service {
-    display: flex;
-    align-items: baseline;
-    gap: 12px;
-    padding-block: 10px;
-  }
-
-  .service__nom {
-    color: var(--texte);
-    font-size: 22px;
-    line-height: 1.45;
-    letter-spacing: -0.012em;
-  }
-
-  .service__pointilles {
-    flex: 1;
-    min-width: 24px;
-    border-bottom: 1px dotted var(--deco);
-    transform: translateY(-5px);
-  }
-
-  .service__valeur {
-    color: var(--texte-3);
-    font-family: var(--mono);
-    font-size: 15px;
-    line-height: 1.4;
-    white-space: nowrap;
-  }
-
-  @media (max-width: 767px) {
-    .service__nom {
-      font-size: 18px;
-    }
-
-    .service__valeur {
-      font-size: 14px;
-    }
-  }
-</style>

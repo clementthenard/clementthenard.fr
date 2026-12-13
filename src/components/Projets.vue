@@ -39,6 +39,9 @@ const projet = computed(() => props.projets[index.value] ?? null);
 const plusieurs = computed(() => props.projets.length > 1);
 let declencheur: HTMLElement | null = null;
 
+const icone =
+  'grid size-10 cursor-pointer place-items-center rounded-m bg-surface-2 text-[17px] text-white transition-colors hover:bg-surface-3';
+
 const fiche = computed(() =>
   projet.value
     ? [
@@ -123,17 +126,20 @@ onBeforeUnmount(() => {
 </script>
 
 <template>
-  <ul class="projets">
+  <ul class="flex flex-col gap-2">
     <li v-for="(p, i) in projets" :key="p.slug">
       <a
-        class="projet"
+        class="group relative -mx-3 flex flex-col items-stretch gap-4 rounded-l p-3 no-underline transition-colors hover:bg-surface-1 focus-visible:outline-offset-0 md:mx-0 md:flex-row md:items-center md:gap-6 md:p-4 lg:gap-8"
         :href="`#projet-${p.slug}`"
         :aria-label="`${p.titre}, ${p.type} ${p.annee}. Ouvrir le détail du projet`"
         @click.prevent="ouvrir(i, $event.currentTarget)"
       >
-        <span class="projet__vignette">
+        <span
+          class="grid aspect-[8/5] w-full flex-none place-items-center overflow-hidden rounded-m border border-surface-2 bg-surface-1 md:w-[200px] lg:w-60"
+        >
           <img
             v-if="p.vignette"
+            class="size-full object-cover"
             :src="p.vignette.src"
             :width="p.vignette.width"
             :height="p.vignette.height"
@@ -143,62 +149,82 @@ onBeforeUnmount(() => {
           />
           <span v-else class="mono-label">Aperçu à venir</span>
         </span>
-        <span class="projet__texte">
+        <span class="flex min-w-0 flex-1 flex-col gap-2 pr-8 md:pr-0">
           <span class="mono-label">{{ p.type }} · {{ p.annee }}</span>
-          <span class="projet__titre">{{ p.titre }}</span>
-          <span class="projet__resultat">{{ p.resultat }}</span>
+          <span class="text-[22px] leading-[1.25] tracking-[-0.02em] text-white md:text-[26px] lg:text-[32px]">{{
+            p.titre
+          }}</span>
+          <span class="text-[15px] leading-[1.55] tracking-[-0.005em] text-texte-2 md:text-[17px]">{{ p.resultat }}</span>
         </span>
-        <span class="projet__icone" aria-hidden="true">↗</span>
+        <span
+          class="absolute right-3 bottom-3 flex-none text-2xl leading-none text-texte-3 transition group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-white md:static md:text-[32px]"
+          aria-hidden="true"
+          >↗</span
+        >
       </a>
     </li>
   </ul>
 
   <dialog
     ref="dialog"
-    class="modale"
+    class="m-0 h-dvh max-h-dvh w-full max-w-none overflow-hidden border-0 bg-surface-1 p-0 text-texte backdrop:bg-black/75 backdrop:backdrop-blur-xs open:animate-apparition md:m-auto md:h-auto md:max-h-[calc(100dvh-48px)] md:w-[min(1120px,calc(100%-48px))] md:rounded-l md:border md:border-surface-2"
     aria-labelledby="modale-titre"
     @close="surFermeture"
     @click="surClicFond"
   >
-    <div v-if="projet" class="modale__cadre">
-      <header class="modale__entete">
-        <div class="modale__titres">
+    <div v-if="projet" class="flex h-full max-h-dvh flex-col md:max-h-[calc(100dvh-50px)]">
+      <header class="flex items-start gap-4 border-b border-surface-2 p-4 md:items-center md:px-6 md:py-5">
+        <div class="flex min-w-0 flex-1 flex-col gap-1">
           <p class="mono-label">{{ projet.type }} · {{ projet.annee }}</p>
-          <h3 id="modale-titre" class="modale__titre" tabindex="-1" autofocus>{{ projet.titre }}</h3>
+          <h3
+            id="modale-titre"
+            class="text-lg leading-[1.45] font-semibold tracking-[-0.012em] text-white outline-none md:text-[22px]"
+            tabindex="-1"
+            autofocus
+          >
+            {{ projet.titre }}
+          </h3>
         </div>
-        <div class="modale__actions">
+        <div class="flex items-center gap-2">
           <template v-if="plusieurs">
-            <button type="button" class="icone" aria-label="Projet précédent" @click="decaler(-1)">←</button>
-            <button type="button" class="icone" aria-label="Projet suivant" @click="decaler(1)">→</button>
-            <span class="modale__separateur" aria-hidden="true"></span>
+            <button type="button" :class="icone" aria-label="Projet précédent" @click="decaler(-1)">←</button>
+            <button type="button" :class="icone" aria-label="Projet suivant" @click="decaler(1)">→</button>
+            <span class="h-6 w-px bg-surface-2" aria-hidden="true"></span>
           </template>
-          <button type="button" class="icone" aria-label="Fermer" @click="fermer">×</button>
+          <button type="button" :class="icone" aria-label="Fermer" @click="fermer">×</button>
         </div>
       </header>
 
-      <div ref="contenu" class="modale__contenu">
-        <div class="modale__infos">
-          <div class="modale__recap">
+      <div
+        ref="contenu"
+        class="flex flex-1 flex-col gap-8 overflow-y-auto overscroll-contain px-4 pt-6 pb-8 md:gap-12 md:px-12 md:pt-10 md:pb-12"
+      >
+        <div class="grid grid-cols-1 gap-12 lg:grid-cols-[minmax(0,1fr)_340px]">
+          <div class="flex flex-col gap-6">
             <p class="lead">{{ projet.recap }}</p>
-            <div class="modale__chiffre">
-              <p class="modale__nombre">{{ projet.chiffre }}</p>
-              <p class="modale__legende">{{ projet.chiffreLegende }}</p>
+            <div class="flex flex-col gap-1 pt-2">
+              <p class="font-mono text-4xl leading-[1.1] tracking-[-0.02em] text-white md:text-5xl">{{ projet.chiffre }}</p>
+              <p class="text-sm leading-normal text-texte-3">{{ projet.chiffreLegende }}</p>
             </div>
           </div>
-          <dl class="fiche">
-            <div v-for="[label, valeur] in fiche" :key="label" class="fiche__ligne">
+          <dl>
+            <div
+              v-for="[label, valeur] in fiche"
+              :key="label"
+              class="flex items-baseline justify-between gap-4 border-t border-surface-2 py-3 first:border-t-0"
+            >
               <dt class="mono-label">{{ label }}</dt>
-              <dd>{{ valeur }}</dd>
+              <dd class="text-right text-[17px] leading-[1.55] text-texte">{{ valeur }}</dd>
             </div>
           </dl>
         </div>
 
-        <div v-if="projet.screens.length" class="modale__screens">
+        <div v-if="projet.screens.length" class="grid grid-cols-1 gap-4 md:grid-cols-2 md:gap-6">
           <img
             v-for="(s, k) in projet.screens"
             :key="s.src"
-            :class="{ 'screen--demi': k % 3 !== 0 }"
-            class="screen"
+            class="w-full rounded-m bg-surface-2"
+            :class="k % 3 === 0 ? 'md:col-span-2' : 'md:aspect-[499/420] md:object-cover'"
             :src="s.src"
             :width="s.width"
             :height="s.height"
@@ -209,421 +235,26 @@ onBeforeUnmount(() => {
         </div>
       </div>
 
-      <footer class="modale__pied">
-        <p>Un projet similaire ?</p>
-        <button type="button" class="lien-fermer" @click="fermer">Fermer</button>
-        <a class="bouton bouton--primaire" href="#contact" @click.prevent="contacter">
+      <footer
+        class="flex flex-wrap items-center gap-4 border-t border-surface-2 px-4 pt-3 pb-[calc(12px+env(safe-area-inset-bottom))] md:flex-nowrap md:px-6 md:py-4"
+      >
+        <p class="basis-full text-[15px] text-texte md:flex-1 md:basis-auto md:text-[17px]">Un projet similaire ?</p>
+        <button
+          type="button"
+          class="ml-auto min-h-[45px] cursor-pointer rounded-s px-2 py-3 text-sm text-texte-3 transition-colors hover:text-white md:ml-0"
+          @click="fermer"
+        >
+          Fermer
+        </button>
+        <a
+          class="group inline-flex min-h-[43px] items-center justify-center gap-2 rounded-m bg-white px-[22px] py-3.5 text-[15px] leading-none font-medium tracking-[-0.005em] whitespace-nowrap text-black transition-colors hover:bg-texte"
+          href="#contact"
+          @click.prevent="contacter"
+        >
           <span>Me contacter</span>
-          <span class="bouton__fleche" aria-hidden="true">→</span>
+          <span class="transition-transform group-hover:translate-x-0.5" aria-hidden="true">→</span>
         </a>
       </footer>
     </div>
   </dialog>
 </template>
-
-<style scoped>
-.projets {
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
-}
-
-.projet {
-  display: flex;
-  align-items: center;
-  gap: 32px;
-  padding: 16px;
-  border-radius: var(--r-l);
-  text-decoration: none;
-  transition: background-color 0.15s ease;
-}
-
-.projet:hover {
-  background: var(--surface-1);
-}
-
-.projet:focus-visible {
-  outline: 2px solid var(--blanc);
-  outline-offset: 0;
-}
-
-.projet__vignette {
-  display: grid;
-  place-items: center;
-  flex: none;
-  width: 240px;
-  aspect-ratio: 8 / 5;
-  overflow: hidden;
-  border: 1px solid var(--surface-2);
-  border-radius: var(--r-m);
-  background: var(--surface-1);
-}
-
-.projet__vignette img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-}
-
-.projet__texte {
-  display: flex;
-  flex: 1;
-  flex-direction: column;
-  gap: 8px;
-  min-width: 0;
-}
-
-.projet__titre {
-  color: var(--blanc);
-  font-size: 32px;
-  line-height: 1.25;
-  letter-spacing: -0.02em;
-}
-
-.projet__resultat {
-  color: var(--texte-2);
-  font-size: 17px;
-  line-height: 1.55;
-  letter-spacing: -0.005em;
-}
-
-.projet__icone {
-  flex: none;
-  align-self: center;
-  color: var(--texte-3);
-  font-size: 32px;
-  line-height: 1;
-  transition:
-    color 0.15s ease,
-    transform 0.15s ease;
-}
-
-.projet:hover .projet__icone {
-  color: var(--blanc);
-  transform: translate(2px, -2px);
-}
-
-/* Modale */
-.modale {
-  width: min(1120px, calc(100% - 48px));
-  max-width: none;
-  max-height: calc(100dvh - 48px);
-  padding: 0;
-  overflow: hidden;
-  border: 1px solid var(--surface-2);
-  border-radius: var(--r-l);
-  background: var(--surface-1);
-  color: var(--texte);
-}
-
-.modale[open] {
-  animation: apparition 0.25s ease-out;
-}
-
-.modale::backdrop {
-  background: rgb(0 0 0 / 0.75);
-  backdrop-filter: blur(4px);
-}
-
-.modale[open]::backdrop {
-  animation: fondu 0.25s ease-out;
-}
-
-@keyframes apparition {
-  from {
-    opacity: 0;
-    transform: translateY(12px) scale(0.98);
-  }
-}
-
-@keyframes fondu {
-  from {
-    opacity: 0;
-  }
-}
-
-.modale__cadre {
-  display: flex;
-  flex-direction: column;
-  max-height: calc(100dvh - 50px);
-}
-
-.modale__entete {
-  display: flex;
-  align-items: center;
-  gap: 16px;
-  padding: 20px 24px;
-  border-bottom: 1px solid var(--surface-2);
-}
-
-.modale__titres {
-  display: flex;
-  flex: 1;
-  flex-direction: column;
-  gap: 4px;
-  min-width: 0;
-}
-
-.modale__titre {
-  outline: none;
-  color: var(--blanc);
-  font-size: 22px;
-  font-weight: 600;
-  line-height: 1.45;
-  letter-spacing: -0.012em;
-}
-
-.modale__actions {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-}
-
-.modale__separateur {
-  width: 1px;
-  height: 24px;
-  background: var(--surface-2);
-}
-
-.icone {
-  display: grid;
-  place-items: center;
-  width: 40px;
-  height: 40px;
-  padding: 0;
-  border: 0;
-  border-radius: var(--r-m);
-  background: var(--surface-2);
-  color: var(--blanc);
-  font-size: 17px;
-  cursor: pointer;
-  transition: background-color 0.15s ease;
-}
-
-.icone:hover {
-  background: var(--surface-3);
-}
-
-.modale__contenu {
-  display: flex;
-  flex-direction: column;
-  gap: 48px;
-  padding: 40px 48px 48px;
-  overflow-y: auto;
-  overscroll-behavior: contain;
-}
-
-.modale__infos {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) 340px;
-  gap: 48px;
-}
-
-.modale__recap {
-  display: flex;
-  flex-direction: column;
-  gap: 24px;
-}
-
-.modale__chiffre {
-  display: flex;
-  flex-direction: column;
-  gap: 4px;
-  padding-top: 8px;
-}
-
-.modale__nombre {
-  color: var(--blanc);
-  font-family: var(--mono);
-  font-size: 48px;
-  line-height: 1.1;
-  letter-spacing: -0.02em;
-}
-
-.modale__legende {
-  color: var(--texte-3);
-  font-size: 14px;
-  line-height: 1.5;
-}
-
-.fiche {
-  margin: 0;
-}
-
-.fiche__ligne {
-  display: flex;
-  align-items: baseline;
-  justify-content: space-between;
-  gap: 16px;
-  padding-block: 12px;
-}
-
-.fiche__ligne + .fiche__ligne {
-  border-top: 1px solid var(--surface-2);
-}
-
-.fiche dd {
-  margin: 0;
-  color: var(--texte);
-  font-size: 17px;
-  line-height: 1.55;
-  text-align: right;
-}
-
-.modale__screens {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 24px;
-}
-
-.screen {
-  grid-column: 1 / -1;
-  width: 100%;
-  border-radius: var(--r-m);
-  background: var(--surface-2);
-}
-
-.screen--demi {
-  grid-column: auto;
-  aspect-ratio: 499 / 420;
-  object-fit: cover;
-}
-
-.modale__pied {
-  display: flex;
-  align-items: center;
-  gap: 16px;
-  padding: 16px 24px;
-  border-top: 1px solid var(--surface-2);
-}
-
-.modale__pied p {
-  flex: 1;
-  color: var(--texte);
-  font-size: 17px;
-}
-
-.lien-fermer {
-  min-height: 45px;
-  padding: 12px 8px;
-  border: 0;
-  border-radius: var(--r-s);
-  background: none;
-  color: var(--texte-3);
-  font-size: 14px;
-  cursor: pointer;
-}
-
-.lien-fermer:hover {
-  color: var(--blanc);
-}
-
-@media (max-width: 1023px) {
-  .projet {
-    gap: 24px;
-  }
-
-  .projet__vignette {
-    width: 200px;
-  }
-
-  .projet__titre {
-    font-size: 26px;
-  }
-
-  .modale__infos {
-    grid-template-columns: minmax(0, 1fr);
-  }
-}
-
-@media (max-width: 767px) {
-  .projet {
-    position: relative;
-    flex-direction: column;
-    align-items: stretch;
-    gap: 16px;
-    padding: 12px;
-    margin-inline: -12px;
-  }
-
-  .projet__vignette {
-    width: 100%;
-  }
-
-  .projet__texte {
-    padding-right: 32px;
-  }
-
-  .projet__titre {
-    font-size: 22px;
-  }
-
-  .projet__resultat {
-    font-size: 15px;
-  }
-
-  .projet__icone {
-    position: absolute;
-    right: 12px;
-    bottom: 12px;
-    align-self: auto;
-    font-size: 24px;
-  }
-
-  .modale {
-    width: 100%;
-    max-height: 100dvh;
-    height: 100dvh;
-    margin: 0;
-    border: 0;
-    border-radius: 0;
-  }
-
-  .modale__cadre {
-    height: 100%;
-    max-height: 100dvh;
-  }
-
-  .modale__entete {
-    padding: 16px;
-    align-items: flex-start;
-  }
-
-  .modale__titre {
-    font-size: 18px;
-  }
-
-  .modale__contenu {
-    flex: 1;
-    gap: 32px;
-    padding: 24px 16px 32px;
-  }
-
-  .modale__nombre {
-    font-size: 36px;
-  }
-
-  .modale__screens {
-    grid-template-columns: 1fr;
-    gap: 16px;
-  }
-
-  .screen--demi {
-    grid-column: 1 / -1;
-  }
-
-  .modale__pied {
-    flex-wrap: wrap;
-    padding: 12px 16px calc(12px + env(safe-area-inset-bottom));
-  }
-
-  .modale__pied p {
-    flex-basis: 100%;
-    font-size: 15px;
-  }
-
-  .lien-fermer {
-    margin-left: auto;
-  }
-}
-</style>

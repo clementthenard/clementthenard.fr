@@ -1,75 +1,26 @@
 ---
 import { disponibilite } from '../data/site';
 
-const libelles = { complet: 'Complet', limite: 'Limité', disponible: 'Disponible' } as const;
+const etats = {
+  complet: { libelle: 'Complet', barre: 'bg-barre', texte: 'text-texte-3' },
+  limite: { libelle: 'Limité', barre: 'bg-[linear-gradient(90deg,#fff_0_50%,#2a2a2a_50%_100%)]', texte: 'text-texte' },
+  disponible: { libelle: 'Disponible', barre: 'bg-white', texte: 'text-white' },
+} as const;
 ---
 
-<p class="lead dispo__phrase">
-  <span class="dispo__mission">{disponibilite.phraseMission}</span>{" "}
-  <strong>{disponibilite.phraseDispo}</strong>
+<p class="lead text-texte-2">
+  {disponibilite.phraseMission}{' '}
+  <strong class="font-normal text-white">{disponibilite.phraseDispo}</strong>
 </p>
 
-<ol class="dispo__mois" aria-label="Disponibilités des prochains mois">
+<ol class="mt-7 grid grid-cols-3 gap-x-3 gap-y-6 md:grid-cols-6" aria-label="Disponibilités des prochains mois">
   {
     disponibilite.mois.map((m) => (
-      <li class:list={['mois', `mois--${m.etat}`]}>
+      <li class="flex flex-col gap-2.5">
         <span class="mono-label">{m.label}</span>
-        <span class="mois__barre" aria-hidden="true" />
-        <span class="mono-label mois__etat">{libelles[m.etat]}</span>
+        <span class:list={['h-1.5 rounded-[3px]', etats[m.etat].barre]} aria-hidden="true" />
+        <span class:list={['mono-label', etats[m.etat].texte]}>{etats[m.etat].libelle}</span>
       </li>
     ))
   }
 </ol>
-
-<style>
-  .dispo__phrase {
-    color: var(--texte-2);
-  }
-
-  .dispo__phrase strong {
-    color: var(--blanc);
-    font-weight: 400;
-  }
-
-  .dispo__mois {
-    display: grid;
-    grid-template-columns: repeat(6, minmax(0, 1fr));
-    gap: 12px;
-    margin-top: 28px;
-  }
-
-  .mois {
-    display: flex;
-    flex-direction: column;
-    gap: 10px;
-  }
-
-  .mois__barre {
-    height: 6px;
-    border-radius: 3px;
-    background: var(--barre-vide);
-  }
-
-  .mois--limite .mois__barre {
-    background: linear-gradient(90deg, var(--blanc) 0 50%, var(--barre-vide) 50% 100%);
-  }
-
-  .mois--disponible .mois__barre {
-    background: var(--blanc);
-  }
-
-  .mois--limite .mois__etat {
-    color: var(--texte);
-  }
-
-  .mois--disponible .mois__etat {
-    color: var(--blanc);
-  }
-
-  @media (max-width: 767px) {
-    .dispo__mois {
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      row-gap: 24px;
-    }
-  }
-</style>

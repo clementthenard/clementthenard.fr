@@ -33,7 +33,10 @@ const canonique = new URL(Astro.url.pathname, Astro.site);
     <meta property="og:url" content={canonique} />
   </head>
   <body>
-    <a class="lien-evitement" href="#contenu">Aller au contenu</a>
+    <a
+      class="absolute -top-24 left-6 z-[100] rounded-m bg-white px-4 py-2.5 font-medium text-black focus:top-3"
+      href="#contenu">Aller au contenu</a
+    >
     <slot />
   </body>
 </html>
