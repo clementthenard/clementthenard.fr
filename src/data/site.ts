@@ -43,6 +43,6 @@ export const services = [
 export const aPropos = {
   /** Chemin d'une image dans public/ (ex. '/portrait.jpg'). Vide = emplacement provisoire. */
   portrait: '/portrait.jpg',
-  bio: 'Designer UX/UI freelance depuis 4 ans, je travaille au plus près des développeurs : je dessine les écrans, je documente les composants et je peux les intégrer moi-même. Basé au Havre, en mission partout à distance. (à remplacer)',
+  bio: 'Designer UX/UI freelance depuis 4 ans, je travaille au plus près des développeurs : je dessine les écrans, je documente les composants et je peux les intégrer moi-même. Basé au Havre, en mission partout à distance.',
   outils: ['Figma', 'Laravel', 'WordPress', 'HTML / CSS'],
 };
