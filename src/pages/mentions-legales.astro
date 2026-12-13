@@ -4,7 +4,6 @@ import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 import { site, mailto } from '../data/site';
 
-// Les champs entre crochets sont à compléter avant la mise en ligne.
 const liens = [
   { href: '#services', label: 'Services' },
   { href: '#disponibilites', label: 'Disponibilités' },
@@ -22,20 +21,22 @@ const liens = [
 
     <h2 class="mono-label">Éditeur</h2>
     <p>
-      {site.nom}, entrepreneur individuel (micro-entreprise).<br />
-      SIRET : [à compléter]<br />
-      Adresse : [à compléter], Le Havre<br />
+      {site.nom}<br />
       Email : <a href={mailto}>{site.email}</a>
     </p>
     <p>Directeur de la publication : {site.nom}.</p>
 
     <h2 class="mono-label">Hébergement</h2>
-    <p>[Nom, adresse et téléphone de l’hébergeur du serveur, à compléter].</p>
+    <p>
+      Le site est servi via Cloudflare, Inc., 101 Townsend St, San Francisco, CA 94107, États-Unis
+      (<a href="https://www.cloudflare.com">cloudflare.com</a>).
+    </p>
 
     <h2 class="mono-label">Données personnelles</h2>
     <p>
-      Ce site ne dépose aucun cookie et n’utilise aucun outil de mesure d’audience. Les messages envoyés par email
-      servent uniquement à vous répondre.
+      Ce site n’utilise aucun outil de mesure d’audience ni cookie publicitaire. Cloudflare peut déposer un cookie
+      technique de sécurité, nécessaire pour protéger le site. Les messages envoyés par email servent uniquement à
+      vous répondre.
     </p>
 
     <h2 class="mono-label">Propriété intellectuelle</h2>
