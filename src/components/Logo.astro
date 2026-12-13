@@ -1,0 +1,38 @@
+---
+interface Props {
+  taille?: number;
+}
+const { taille = 36 } = Astro.props;
+---
+
+<span class="logo" style={`--t: ${taille}px`} aria-hidden="true">
+  <span class="logo__face">ct_</span>
+</span>
+
+<style>
+  .logo {
+    position: relative;
+    display: inline-block;
+    flex: none;
+    width: var(--t);
+    height: var(--t);
+    border-radius: calc(var(--t) * 0.2167);
+    background: #333;
+  }
+
+  .logo__face {
+    position: absolute;
+    inset: calc(var(--t) * 0.028) calc(var(--t) * 0.056) calc(var(--t) * 0.139);
+    display: grid;
+    place-items: center;
+    border: 1px solid rgb(71 71 71 / 0.45);
+    border-radius: calc(var(--t) * 0.175);
+    background: linear-gradient(180deg, #1f1f1f, #121212);
+    color: var(--blanc);
+    font-family: var(--mono);
+    font-size: calc(var(--t) * 0.383);
+    font-weight: 600;
+    line-height: 1;
+    letter-spacing: -0.06em;
+  }
+</style>

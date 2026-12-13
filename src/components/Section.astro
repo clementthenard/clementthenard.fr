@@ -1,0 +1,61 @@
+---
+/**
+ * Section numérotée : libellé « 01 — SERVICES » à gauche, contenu à droite.
+ * pleineLargeur : le contenu passe sous le libellé (section Projets).
+ */
+interface Props {
+  id: string;
+  numero: number;
+  titre: string;
+  pleineLargeur?: boolean;
+}
+
+const { id, numero, titre, pleineLargeur = false } = Astro.props;
+const num = String(numero).padStart(2, '0');
+---
+
+<section id={id} class:list={['section', { 'section--pleine': pleineLargeur }]} aria-labelledby={`${id}-titre`}>
+  <h2 id={`${id}-titre`} class="section__label mono-label">
+    <span class="section__num">{num}</span> — {titre}
+  </h2>
+  <div class="section__valeur">
+    <slot />
+  </div>
+</section>
+
+<style>
+  .section {
+    display: grid;
+    grid-template-columns: 360px minmax(0, 1fr);
+    padding-block: 48px;
+    border-top: 1px solid var(--surface-2);
+  }
+
+  .section--pleine {
+    grid-template-columns: minmax(0, 1fr);
+    row-gap: 32px;
+  }
+
+  .section__num {
+    color: var(--blanc);
+  }
+
+  @media (max-width: 1023px) {
+    .section {
+      grid-template-columns: 200px minmax(0, 1fr);
+    }
+
+    .section--pleine {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+
+  @media (max-width: 767px) {
+    .section,
+    .section--pleine {
+      grid-template-columns: minmax(0, 1fr);
+      row-gap: 24px;
+      padding-block: 40px;
+    }
+  }
+</style>

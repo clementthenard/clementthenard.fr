@@ -1,0 +1,197 @@
+---
+/**
+ * Visuel « Design ↔ Code » : la même carte, dessinée dans Figma et écrite en Blade.
+ * Décoratif : le texte alternatif est porté par la phrase .visually-hidden.
+ */
+---
+
+<figure class="dc">
+  <figcaption class="visually-hidden">
+    Une carte dessinée dans Figma avec ses cotes (largeur 240, marge 20, rayon 14, espacement 14), et le même
+    composant écrit en Blade avec exactement les mêmes valeurs.
+  </figcaption>
+
+  <div class="dc__panneaux" aria-hidden="true">
+    <div class="dc__panneau">
+      <div class="dc__barre">
+        <span class="dc__points"><i></i><i></i><i></i></span>
+        <span class="mono-label">maquette.fig</span>
+      </div>
+      <svg class="dc__canevas" viewBox="0 0 560 300" xmlns="http://www.w3.org/2000/svg">
+        <rect x="112.5" y="40.5" width="240" height="248" rx="14" fill="#262626" stroke="#fff" />
+        <rect x="112" y="40" width="240" height="20" fill="#fff" fill-opacity=".1" />
+        <rect x="133" y="61" width="198" height="96" rx="8" fill="#333" />
+        <rect x="133" y="171" width="140" height="12" rx="3" fill="#fff" />
+        <rect x="133" y="197" width="180" height="7" rx="3" fill="#5c5c5c" />
+        <rect x="133" y="218" width="120" height="7" rx="3" fill="#5c5c5c" />
+        <rect x="133" y="239" width="84" height="28" rx="7" fill="#fff" />
+        <g fill="#000" stroke="#fff">
+          <rect x="109.5" y="37.5" width="6" height="6" />
+          <rect x="349.5" y="37.5" width="6" height="6" />
+          <rect x="109.5" y="285.5" width="6" height="6" />
+          <rect x="349.5" y="285.5" width="6" height="6" />
+        </g>
+        <g fill="#fff" fill-opacity=".5">
+          <rect x="112" y="20" width="240" height="1" />
+          <rect x="112" y="16" width="1" height="9" />
+          <rect x="351" y="16" width="1" height="9" />
+        </g>
+        <g font-family="'Geist Mono Variable', ui-monospace, monospace" font-size="11">
+          <rect x="216" y="10" width="32" height="20" rx="4" fill="#fff" />
+          <text x="232" y="24" text-anchor="middle" fill="#000">240</text>
+          <rect x="360" y="43" width="26" height="20" rx="4" fill="#fff" />
+          <text x="373" y="57" text-anchor="middle" fill="#000">20</text>
+          <rect x="360" y="158" width="52" height="20" rx="4" fill="#262626" />
+          <text x="386" y="172" text-anchor="middle" fill="#ededed">gap 14</text>
+          <rect x="65" y="264" width="39" height="20" rx="4" fill="#262626" />
+          <text x="84.5" y="278" text-anchor="middle" fill="#ededed">r 14</text>
+        </g>
+      </svg>
+    </div>
+
+    <div class="dc__panneau">
+      <div class="dc__barre">
+        <span class="dc__points"><i></i><i></i><i></i></span>
+        <span class="mono-label">card.blade.php</span>
+      </div>
+      <div class="dc__code">
+        <pre class="dc__num">{Array.from({ length: 11 }, (_, i) => i + 1).join('\n')}</pre>
+        <pre class="dc__src"><code>&lt;x-card
+  padding=<b>"20"</b>
+  radius=<b>"14"</b>
+  gap=<b>"14"</b>
+  width=<b>"240"</b>
+&gt;
+  &lt;x-card.media ratio=<b>"25/12"</b> /&gt;
+  &lt;x-card.title&gt;Projet&lt;/x-card.title&gt;
+  &lt;x-card.text lines=<b>"2"</b> /&gt;
+  &lt;x-button&gt;Voir&lt;/x-button&gt;
+&lt;/x-card&gt;</code></pre>
+      </div>
+    </div>
+  </div>
+
+  <div class="dc__legende mono-label" aria-hidden="true">
+    <span>Dessiné</span>
+    <span class="dc__egal">=</span>
+    <span>Développé</span>
+  </div>
+</figure>
+
+<style>
+  .dc {
+    margin: 0;
+  }
+
+  .dc__panneaux {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1px;
+    overflow: hidden;
+    border-radius: 24px;
+    background: var(--surface-2);
+  }
+
+  .dc__panneau {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    background: var(--surface-1);
+  }
+
+  .dc__barre {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    height: 46px;
+    padding: 14px 18px;
+    border-bottom: 1px solid var(--surface-2);
+  }
+
+  .dc__points {
+    display: flex;
+    gap: 8px;
+  }
+
+  .dc__points i {
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+    background: var(--surface-3);
+  }
+
+  .dc__canevas {
+    display: block;
+    width: 100%;
+    height: auto;
+    margin-block: auto;
+  }
+
+  .dc__code {
+    display: flex;
+    gap: 20px;
+    padding: 16px 32px;
+    overflow-x: auto;
+  }
+
+  .dc__code pre {
+    margin: 0;
+    font-family: var(--mono);
+    font-size: 13px;
+    line-height: 25px;
+  }
+
+  .dc__num {
+    color: var(--deco);
+    text-align: right;
+    user-select: none;
+  }
+
+  .dc__src {
+    color: var(--texte-2);
+  }
+
+  .dc__src b {
+    color: var(--blanc);
+    font-weight: 400;
+  }
+
+  .dc__legende {
+    display: flex;
+    justify-content: space-between;
+    padding-block: 12px 48px;
+  }
+
+  .dc__egal {
+    color: var(--deco);
+  }
+
+  @media (max-width: 1023px) {
+    .dc__code {
+      gap: 14px;
+      padding: 16px;
+    }
+  }
+
+  @media (max-width: 767px) {
+    .dc__panneaux {
+      grid-template-columns: 1fr;
+      border-radius: 16px;
+    }
+
+    .dc__code {
+      gap: 14px;
+      padding: 14px 16px;
+    }
+
+    .dc__code pre {
+      font-size: 12px;
+      line-height: 22px;
+    }
+
+    .dc__legende {
+      padding-bottom: 40px;
+    }
+  }
+</style>

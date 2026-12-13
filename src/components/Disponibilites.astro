@@ -1,0 +1,75 @@
+---
+import { disponibilite } from '../data/site';
+
+const libelles = { complet: 'Complet', limite: 'Limité', disponible: 'Disponible' } as const;
+---
+
+<p class="lead dispo__phrase">
+  <span class="dispo__mission">{disponibilite.phraseMission}</span>{" "}
+  <strong>{disponibilite.phraseDispo}</strong>
+</p>
+
+<ol class="dispo__mois" aria-label="Disponibilités des prochains mois">
+  {
+    disponibilite.mois.map((m) => (
+      <li class:list={['mois', `mois--${m.etat}`]}>
+        <span class="mono-label">{m.label}</span>
+        <span class="mois__barre" aria-hidden="true" />
+        <span class="mono-label mois__etat">{libelles[m.etat]}</span>
+      </li>
+    ))
+  }
+</ol>
+
+<style>
+  .dispo__phrase {
+    color: var(--texte-2);
+  }
+
+  .dispo__phrase strong {
+    color: var(--blanc);
+    font-weight: 400;
+  }
+
+  .dispo__mois {
+    display: grid;
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    gap: 12px;
+    margin-top: 28px;
+  }
+
+  .mois {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .mois__barre {
+    height: 6px;
+    border-radius: 3px;
+    background: var(--barre-vide);
+  }
+
+  .mois--limite .mois__barre {
+    background: linear-gradient(90deg, var(--blanc) 0 50%, var(--barre-vide) 50% 100%);
+  }
+
+  .mois--disponible .mois__barre {
+    background: var(--blanc);
+  }
+
+  .mois--limite .mois__etat {
+    color: var(--texte);
+  }
+
+  .mois--disponible .mois__etat {
+    color: var(--blanc);
+  }
+
+  @media (max-width: 767px) {
+    .dispo__mois {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      row-gap: 24px;
+    }
+  }
+</style>

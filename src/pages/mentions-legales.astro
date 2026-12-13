@@ -1,0 +1,83 @@
+---
+import Base from '../layouts/Base.astro';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import { site, mailto } from '../data/site';
+
+// Les champs entre crochets sont à compléter avant la mise en ligne.
+const liens = [
+  { href: '#services', label: 'Services' },
+  { href: '#disponibilites', label: 'Disponibilités' },
+  { href: '#a-propos', label: 'À propos' },
+];
+---
+
+<Base titre="Mentions légales" indexer={false}>
+  <Header liens={liens} accueil={false} />
+  <main id="contenu" class="conteneur legal">
+    <h1>Mentions légales</h1>
+
+    <h2 class="mono-label">Éditeur</h2>
+    <p>
+      {site.nom}, entrepreneur individuel (micro-entreprise).<br />
+      SIRET : [à compléter]<br />
+      Adresse : [à compléter], Le Havre<br />
+      Email : <a href={mailto}>{site.email}</a>
+    </p>
+    <p>Directeur de la publication : {site.nom}.</p>
+
+    <h2 class="mono-label">Hébergement</h2>
+    <p>[Nom, adresse et téléphone de l’hébergeur du serveur, à compléter].</p>
+
+    <h2 class="mono-label">Données personnelles</h2>
+    <p>
+      Ce site ne dépose aucun cookie et n’utilise aucun outil de mesure d’audience. Les messages envoyés par email
+      servent uniquement à vous répondre.
+    </p>
+
+    <h2 class="mono-label">Propriété intellectuelle</h2>
+    <p>
+      Les textes, maquettes et visuels présentés sur ce site appartiennent à {site.nom} ou à ses clients, et ne
+      peuvent être réutilisés sans autorisation.
+    </p>
+  </main>
+  <Footer />
+</Base>
+
+<style>
+  .legal {
+    max-width: calc(760px + 2 * var(--marge));
+    padding-block: 96px 0;
+  }
+
+  h1 {
+    margin-bottom: 48px;
+    color: var(--blanc);
+    font-size: 48px;
+    line-height: 1.2;
+    letter-spacing: -0.03em;
+  }
+
+  h2 {
+    margin: 40px 0 12px;
+  }
+
+  p + p {
+    margin-top: 12px;
+  }
+
+  a {
+    color: var(--blanc);
+    text-underline-offset: 3px;
+  }
+
+  @media (max-width: 767px) {
+    .legal {
+      padding-top: 56px;
+    }
+
+    h1 {
+      font-size: 32px;
+    }
+  }
+</style>

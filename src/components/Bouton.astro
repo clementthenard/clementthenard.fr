@@ -1,0 +1,77 @@
+---
+/**
+ * Bouton de la maquette (composant « Button »), rendu comme un lien.
+ * Primaire : fond blanc. Secondaire : contour gris.
+ */
+interface Props {
+  href: string;
+  variante?: 'primaire' | 'secondaire';
+  externe?: boolean;
+}
+
+const { href, variante = 'primaire', externe = false } = Astro.props;
+---
+
+<a
+  class:list={['bouton', `bouton--${variante}`]}
+  href={href}
+  {...(externe ? { target: '_blank', rel: 'noopener' } : {})}
+>
+  <span><slot /></span>
+  <span class="bouton__fleche" aria-hidden="true">→</span>
+</a>
+
+<style is:global>
+  .bouton {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    min-height: 43px;
+    padding: 14px 22px;
+    border-radius: var(--r-m);
+    font-family: var(--sans);
+    font-size: 15px;
+    font-weight: 500;
+    line-height: 1;
+    letter-spacing: -0.005em;
+    text-decoration: none;
+    white-space: nowrap;
+    transition:
+      background-color 0.15s ease,
+      color 0.15s ease;
+  }
+
+  .bouton:focus-visible {
+    outline: 2px solid var(--blanc);
+    outline-offset: 2px;
+    border-radius: var(--r-m);
+  }
+
+  .bouton--primaire {
+    background: var(--blanc);
+    color: var(--noir);
+  }
+
+  .bouton--primaire:hover {
+    background: var(--texte);
+  }
+
+  .bouton--secondaire {
+    min-height: 45px;
+    border: 1px solid var(--texte-3);
+    color: var(--blanc);
+  }
+
+  .bouton--secondaire:hover {
+    background: var(--surface-2);
+  }
+
+  .bouton__fleche {
+    transition: transform 0.15s ease;
+  }
+
+  .bouton:hover .bouton__fleche {
+    transform: translateX(2px);
+  }
+</style>
